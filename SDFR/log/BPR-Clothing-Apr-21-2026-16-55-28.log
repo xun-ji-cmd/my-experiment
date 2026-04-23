@@ -1,0 +1,506 @@
+Tue 21 Apr 2026 16:55:28 INFO ██Server: 	LAPTOP-BT0ERTQ3
+Tue 21 Apr 2026 16:55:28 INFO ██Dir: 	E:\python_exper\SDFR-main\SDFR
+
+Tue 21 Apr 2026 16:55:28 INFO 
+gpu_id=0
+use_gpu=True
+seed=[999]
+data_path=../Data/
+inter_splitting_label=x_label
+filter_out_cod_start_users=True
+is_multimodal_model=True
+checkpoint_dir=saved
+save_recommended_topk=True
+recommend_topk=recommend_topk/
+embedding_size=128
+epochs=1000
+stopping_step=40
+train_batch_size=2048
+learner=adam
+learning_rate_scheduler=[1.0, 50]
+eval_step=1
+training_neg_sample_num=1
+use_neg_sampling=True
+use_full_sampling=False
+NEG_PREFIX=neg__
+USER_ID_FIELD=userID
+ITEM_ID_FIELD=itemID
+TIME_FIELD=timestamp
+field_separator=	
+metrics=['Recall', 'NDCG', 'Precision', 'MAP', 'HK']
+topk=[10, 20]
+valid_metric=Recall@20
+eval_batch_size=4096
+use_raw_features=False
+max_txt_len=32
+max_img_size=256
+vocab_size=30522
+type_vocab_size=2
+hidden_size=4
+pad_token_id=0
+max_position_embeddings=512
+layer_norm_eps=1e-12
+hidden_dropout_prob=0.5
+end2end=False
+hyper_parameters=['seed']
+inter_file_name=sports.inter
+vision_feature_file=FeatureImage_normal.npy
+text_feature_file=FeatureText_normal.npy
+meta_feature_file=MetaData_normal.npy
+user_graph_dict_file=user_graph_dict.npy
+learning_rate=0.001
+ce_weight=0.2
+kd_weight=0.2
+t_decay=10
+model=BPR
+dataset=Clothing
+valid_metric_bigger=True
+device=cuda
+
+
+Tue 21 Apr 2026 16:55:28 INFO Clothing
+The number of users: 18209
+Average actions of users: 8.286506672524576
+The number of items: 17318
+Average actions of items: 8.712842129576163
+The number of inters: 150889
+The sparsity of the dataset: 99.9521509026878%
+Tue 21 Apr 2026 16:55:28 INFO 
+====Training====
+Clothing
+The number of users: 18209
+Average actions of users: 6.987039376132682
+The number of items: 17255
+Average actions of items: 7.373341060562156
+The number of inters: 127227
+The sparsity of the dataset: 99.95950716096127%
+Tue 21 Apr 2026 16:55:28 INFO 
+====Validation====
+Clothing
+The number of users: 18209
+Average actions of users: 1.299467296391894
+The number of items: 11306
+Average actions of items: 2.0928710419246417
+The number of inters: 23662
+The sparsity of the dataset: 99.98850639221305%
+Tue 21 Apr 2026 16:55:28 INFO 
+====Testing====
+Clothing
+The number of users: 18209
+Average actions of users: 1.299467296391894
+The number of items: 11306
+Average actions of items: 2.0928710419246417
+The number of inters: 23662
+The sparsity of the dataset: 99.98850639221305%
+Tue 21 Apr 2026 16:55:31 INFO 
+
+=================================
+
+
+Tue 21 Apr 2026 16:55:31 INFO =========1/1: Parameters:['seed']=(999,)=======
+Tue 21 Apr 2026 16:55:31 INFO BPR(
+  (user_embedding): Embedding(18209, 128)
+  (item_embedding): Embedding(17318, 128)
+)
+Trainable parameters: 4547456
+Tue 21 Apr 2026 16:55:34 INFO epoch 0 training [time: 2.06s, train loss: 43.6682]
+Tue 21 Apr 2026 16:55:41 INFO epoch 0 evaluating [time: 3.78s, valid_score: 0.001400]
+Tue 21 Apr 2026 16:55:41 INFO valid result: 
+recall@10: 0.0005    recall@20: 0.0014    ndcg@10: 0.0004    ndcg@20: 0.0006    precision@10: 0.0001    precision@20: 0.0001    map@10: 0.0003    map@20: 0.0003    hk@10: 0.0019    hk@20: 0.0019    
+Tue 21 Apr 2026 16:55:41 INFO test result: 
+recall@10: 0.0005    recall@20: 0.0014    ndcg@10: 0.0004    ndcg@20: 0.0006    precision@10: 0.0001    precision@20: 0.0001    map@10: 0.0003    map@20: 0.0003    hk@10: 0.0019    hk@20: 0.0019    
+Tue 21 Apr 2026 16:55:41 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:55:41 INFO epoch 1 training [time: 0.83s, train loss: 43.4441]
+Tue 21 Apr 2026 16:55:48 INFO epoch 1 evaluating [time: 2.90s, valid_score: 0.007500]
+Tue 21 Apr 2026 16:55:48 INFO valid result: 
+recall@10: 0.0057    recall@20: 0.0075    ndcg@10: 0.0040    ndcg@20: 0.0046    precision@10: 0.0007    precision@20: 0.0005    map@10: 0.0027    map@20: 0.0028    hk@10: 0.0092    hk@20: 0.0092    
+Tue 21 Apr 2026 16:55:48 INFO test result: 
+recall@10: 0.0057    recall@20: 0.0075    ndcg@10: 0.0040    ndcg@20: 0.0046    precision@10: 0.0007    precision@20: 0.0005    map@10: 0.0027    map@20: 0.0028    hk@10: 0.0092    hk@20: 0.0092    
+Tue 21 Apr 2026 16:55:48 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:55:48 INFO epoch 2 training [time: 0.67s, train loss: 42.9428]
+Tue 21 Apr 2026 16:55:54 INFO epoch 2 evaluating [time: 2.91s, valid_score: 0.018000]
+Tue 21 Apr 2026 16:55:54 INFO valid result: 
+recall@10: 0.0121    recall@20: 0.0180    ndcg@10: 0.0085    ndcg@20: 0.0101    precision@10: 0.0016    precision@20: 0.0012    map@10: 0.0054    map@20: 0.0058    hk@10: 0.0218    hk@20: 0.0218    
+Tue 21 Apr 2026 16:55:54 INFO test result: 
+recall@10: 0.0121    recall@20: 0.0180    ndcg@10: 0.0085    ndcg@20: 0.0101    precision@10: 0.0016    precision@20: 0.0012    map@10: 0.0054    map@20: 0.0058    hk@10: 0.0218    hk@20: 0.0218    
+Tue 21 Apr 2026 16:55:54 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:55:55 INFO epoch 3 training [time: 0.80s, train loss: 41.8660]
+Tue 21 Apr 2026 16:56:01 INFO epoch 3 evaluating [time: 2.89s, valid_score: 0.025200]
+Tue 21 Apr 2026 16:56:01 INFO valid result: 
+recall@10: 0.0175    recall@20: 0.0252    ndcg@10: 0.0116    ndcg@20: 0.0138    precision@10: 0.0023    precision@20: 0.0016    map@10: 0.0070    map@20: 0.0075    hk@10: 0.0308    hk@20: 0.0308    
+Tue 21 Apr 2026 16:56:01 INFO test result: 
+recall@10: 0.0175    recall@20: 0.0252    ndcg@10: 0.0116    ndcg@20: 0.0138    precision@10: 0.0023    precision@20: 0.0016    map@10: 0.0070    map@20: 0.0075    hk@10: 0.0308    hk@20: 0.0308    
+Tue 21 Apr 2026 16:56:01 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:02 INFO epoch 4 training [time: 0.73s, train loss: 40.0083]
+Tue 21 Apr 2026 16:56:08 INFO epoch 4 evaluating [time: 2.90s, valid_score: 0.029500]
+Tue 21 Apr 2026 16:56:08 INFO valid result: 
+recall@10: 0.0209    recall@20: 0.0295    ndcg@10: 0.0139    ndcg@20: 0.0164    precision@10: 0.0027    precision@20: 0.0019    map@10: 0.0083    map@20: 0.0089    hk@10: 0.0362    hk@20: 0.0362    
+Tue 21 Apr 2026 16:56:08 INFO test result: 
+recall@10: 0.0209    recall@20: 0.0295    ndcg@10: 0.0139    ndcg@20: 0.0164    precision@10: 0.0027    precision@20: 0.0019    map@10: 0.0083    map@20: 0.0089    hk@10: 0.0362    hk@20: 0.0362    
+Tue 21 Apr 2026 16:56:08 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:09 INFO epoch 5 training [time: 0.83s, train loss: 37.3943]
+Tue 21 Apr 2026 16:56:15 INFO epoch 5 evaluating [time: 2.95s, valid_score: 0.033100]
+Tue 21 Apr 2026 16:56:15 INFO valid result: 
+recall@10: 0.0232    recall@20: 0.0331    ndcg@10: 0.0157    ndcg@20: 0.0183    precision@10: 0.0030    precision@20: 0.0022    map@10: 0.0093    map@20: 0.0100    hk@10: 0.0408    hk@20: 0.0408    
+Tue 21 Apr 2026 16:56:15 INFO test result: 
+recall@10: 0.0232    recall@20: 0.0331    ndcg@10: 0.0157    ndcg@20: 0.0183    precision@10: 0.0030    precision@20: 0.0022    map@10: 0.0093    map@20: 0.0100    hk@10: 0.0408    hk@20: 0.0408    
+Tue 21 Apr 2026 16:56:15 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:15 INFO epoch 6 training [time: 0.77s, train loss: 34.2048]
+Tue 21 Apr 2026 16:56:21 INFO epoch 6 evaluating [time: 2.92s, valid_score: 0.036000]
+Tue 21 Apr 2026 16:56:21 INFO valid result: 
+recall@10: 0.0250    recall@20: 0.0360    ndcg@10: 0.0169    ndcg@20: 0.0200    precision@10: 0.0033    precision@20: 0.0023    map@10: 0.0103    map@20: 0.0110    hk@10: 0.0443    hk@20: 0.0443    
+Tue 21 Apr 2026 16:56:21 INFO test result: 
+recall@10: 0.0250    recall@20: 0.0360    ndcg@10: 0.0169    ndcg@20: 0.0200    precision@10: 0.0033    precision@20: 0.0023    map@10: 0.0103    map@20: 0.0110    hk@10: 0.0443    hk@20: 0.0443    
+Tue 21 Apr 2026 16:56:21 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:22 INFO epoch 7 training [time: 0.69s, train loss: 30.7483]
+Tue 21 Apr 2026 16:56:28 INFO epoch 7 evaluating [time: 2.96s, valid_score: 0.038300]
+Tue 21 Apr 2026 16:56:28 INFO valid result: 
+recall@10: 0.0263    recall@20: 0.0383    ndcg@10: 0.0177    ndcg@20: 0.0213    precision@10: 0.0034    precision@20: 0.0025    map@10: 0.0107    map@20: 0.0116    hk@10: 0.0473    hk@20: 0.0473    
+Tue 21 Apr 2026 16:56:28 INFO test result: 
+recall@10: 0.0263    recall@20: 0.0383    ndcg@10: 0.0177    ndcg@20: 0.0213    precision@10: 0.0034    precision@20: 0.0025    map@10: 0.0107    map@20: 0.0116    hk@10: 0.0473    hk@20: 0.0473    
+Tue 21 Apr 2026 16:56:28 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:29 INFO epoch 8 training [time: 0.68s, train loss: 27.2552]
+Tue 21 Apr 2026 16:56:35 INFO epoch 8 evaluating [time: 2.98s, valid_score: 0.039900]
+Tue 21 Apr 2026 16:56:35 INFO valid result: 
+recall@10: 0.0274    recall@20: 0.0399    ndcg@10: 0.0187    ndcg@20: 0.0222    precision@10: 0.0036    precision@20: 0.0026    map@10: 0.0113    map@20: 0.0122    hk@10: 0.0493    hk@20: 0.0493    
+Tue 21 Apr 2026 16:56:35 INFO test result: 
+recall@10: 0.0274    recall@20: 0.0399    ndcg@10: 0.0187    ndcg@20: 0.0222    precision@10: 0.0036    precision@20: 0.0026    map@10: 0.0113    map@20: 0.0122    hk@10: 0.0493    hk@20: 0.0493    
+Tue 21 Apr 2026 16:56:35 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:36 INFO epoch 9 training [time: 0.75s, train loss: 23.9134]
+Tue 21 Apr 2026 16:56:42 INFO epoch 9 evaluating [time: 2.94s, valid_score: 0.041300]
+Tue 21 Apr 2026 16:56:42 INFO valid result: 
+recall@10: 0.0280    recall@20: 0.0413    ndcg@10: 0.0190    ndcg@20: 0.0229    precision@10: 0.0036    precision@20: 0.0027    map@10: 0.0116    map@20: 0.0125    hk@10: 0.0510    hk@20: 0.0510    
+Tue 21 Apr 2026 16:56:42 INFO test result: 
+recall@10: 0.0280    recall@20: 0.0413    ndcg@10: 0.0190    ndcg@20: 0.0229    precision@10: 0.0036    precision@20: 0.0027    map@10: 0.0116    map@20: 0.0125    hk@10: 0.0510    hk@20: 0.0510    
+Tue 21 Apr 2026 16:56:42 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:43 INFO epoch 10 training [time: 0.71s, train loss: 20.8567]
+Tue 21 Apr 2026 16:56:49 INFO epoch 10 evaluating [time: 2.93s, valid_score: 0.042600]
+Tue 21 Apr 2026 16:56:49 INFO valid result: 
+recall@10: 0.0287    recall@20: 0.0426    ndcg@10: 0.0195    ndcg@20: 0.0234    precision@10: 0.0037    precision@20: 0.0028    map@10: 0.0118    map@20: 0.0128    hk@10: 0.0525    hk@20: 0.0525    
+Tue 21 Apr 2026 16:56:49 INFO test result: 
+recall@10: 0.0287    recall@20: 0.0426    ndcg@10: 0.0195    ndcg@20: 0.0234    precision@10: 0.0037    precision@20: 0.0028    map@10: 0.0118    map@20: 0.0128    hk@10: 0.0525    hk@20: 0.0525    
+Tue 21 Apr 2026 16:56:49 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:49 INFO epoch 11 training [time: 0.72s, train loss: 18.0987]
+Tue 21 Apr 2026 16:56:55 INFO epoch 11 evaluating [time: 2.96s, valid_score: 0.042700]
+Tue 21 Apr 2026 16:56:55 INFO valid result: 
+recall@10: 0.0290    recall@20: 0.0427    ndcg@10: 0.0196    ndcg@20: 0.0238    precision@10: 0.0038    precision@20: 0.0028    map@10: 0.0120    map@20: 0.0130    hk@10: 0.0528    hk@20: 0.0528    
+Tue 21 Apr 2026 16:56:55 INFO test result: 
+recall@10: 0.0290    recall@20: 0.0427    ndcg@10: 0.0196    ndcg@20: 0.0238    precision@10: 0.0038    precision@20: 0.0028    map@10: 0.0120    map@20: 0.0130    hk@10: 0.0528    hk@20: 0.0528    
+Tue 21 Apr 2026 16:56:55 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:56:56 INFO epoch 12 training [time: 0.73s, train loss: 15.7042]
+Tue 21 Apr 2026 16:57:02 INFO epoch 12 evaluating [time: 2.99s, valid_score: 0.043200]
+Tue 21 Apr 2026 16:57:02 INFO valid result: 
+recall@10: 0.0297    recall@20: 0.0432    ndcg@10: 0.0199    ndcg@20: 0.0241    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0123    map@20: 0.0133    hk@10: 0.0534    hk@20: 0.0534    
+Tue 21 Apr 2026 16:57:02 INFO test result: 
+recall@10: 0.0297    recall@20: 0.0432    ndcg@10: 0.0199    ndcg@20: 0.0241    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0123    map@20: 0.0133    hk@10: 0.0534    hk@20: 0.0534    
+Tue 21 Apr 2026 16:57:02 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:03 INFO epoch 13 training [time: 0.68s, train loss: 13.6249]
+Tue 21 Apr 2026 16:57:09 INFO epoch 13 evaluating [time: 2.94s, valid_score: 0.043600]
+Tue 21 Apr 2026 16:57:09 INFO valid result: 
+recall@10: 0.0299    recall@20: 0.0436    ndcg@10: 0.0201    ndcg@20: 0.0242    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0134    hk@10: 0.0540    hk@20: 0.0540    
+Tue 21 Apr 2026 16:57:09 INFO test result: 
+recall@10: 0.0299    recall@20: 0.0436    ndcg@10: 0.0201    ndcg@20: 0.0242    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0134    hk@10: 0.0540    hk@20: 0.0540    
+Tue 21 Apr 2026 16:57:09 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:10 INFO epoch 14 training [time: 0.70s, train loss: 11.8543]
+Tue 21 Apr 2026 16:57:16 INFO epoch 14 evaluating [time: 2.95s, valid_score: 0.043800]
+Tue 21 Apr 2026 16:57:16 INFO valid result: 
+recall@10: 0.0300    recall@20: 0.0438    ndcg@10: 0.0203    ndcg@20: 0.0244    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 16:57:16 INFO test result: 
+recall@10: 0.0300    recall@20: 0.0438    ndcg@10: 0.0203    ndcg@20: 0.0244    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 16:57:16 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:17 INFO epoch 15 training [time: 0.69s, train loss: 10.2938]
+Tue 21 Apr 2026 16:57:23 INFO epoch 15 evaluating [time: 2.93s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:57:23 INFO valid result: 
+recall@10: 0.0303    recall@20: 0.0440    ndcg@10: 0.0201    ndcg@20: 0.0244    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:57:23 INFO test result: 
+recall@10: 0.0303    recall@20: 0.0440    ndcg@10: 0.0201    ndcg@20: 0.0244    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:57:23 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:23 INFO epoch 16 training [time: 0.68s, train loss: 9.0144]
+Tue 21 Apr 2026 16:57:29 INFO epoch 16 evaluating [time: 2.93s, valid_score: 0.044300]
+Tue 21 Apr 2026 16:57:29 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0443    ndcg@10: 0.0201    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 16:57:29 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0443    ndcg@10: 0.0201    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 16:57:29 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:30 INFO epoch 17 training [time: 0.80s, train loss: 7.9156]
+Tue 21 Apr 2026 16:57:36 INFO epoch 17 evaluating [time: 2.95s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:57:36 INFO valid result: 
+recall@10: 0.0304    recall@20: 0.0442    ndcg@10: 0.0202    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:57:36 INFO test result: 
+recall@10: 0.0304    recall@20: 0.0442    ndcg@10: 0.0202    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:57:37 INFO epoch 18 training [time: 0.69s, train loss: 6.9700]
+Tue 21 Apr 2026 16:57:43 INFO epoch 18 evaluating [time: 2.95s, valid_score: 0.044400]
+Tue 21 Apr 2026 16:57:43 INFO valid result: 
+recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 16:57:43 INFO test result: 
+recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 16:57:43 INFO ██ BPR--Best validation results updated!!!
+Tue 21 Apr 2026 16:57:44 INFO epoch 19 training [time: 0.68s, train loss: 6.1685]
+Tue 21 Apr 2026 16:57:50 INFO epoch 19 evaluating [time: 2.93s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:57:50 INFO valid result: 
+recall@10: 0.0307    recall@20: 0.0440    ndcg@10: 0.0204    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0136    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:57:50 INFO test result: 
+recall@10: 0.0307    recall@20: 0.0440    ndcg@10: 0.0204    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0136    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:57:51 INFO epoch 20 training [time: 0.80s, train loss: 5.4891]
+Tue 21 Apr 2026 16:57:57 INFO epoch 20 evaluating [time: 2.99s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:57:57 INFO valid result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0547    hk@20: 0.0547    
+Tue 21 Apr 2026 16:57:57 INFO test result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0547    hk@20: 0.0547    
+Tue 21 Apr 2026 16:57:57 INFO epoch 21 training [time: 0.74s, train loss: 4.8744]
+Tue 21 Apr 2026 16:58:04 INFO epoch 21 evaluating [time: 2.96s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:58:04 INFO valid result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:58:04 INFO test result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:58:04 INFO epoch 22 training [time: 0.67s, train loss: 4.3650]
+Tue 21 Apr 2026 16:58:10 INFO epoch 22 evaluating [time: 2.93s, valid_score: 0.044300]
+Tue 21 Apr 2026 16:58:10 INFO valid result: 
+recall@10: 0.0310    recall@20: 0.0443    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 16:58:10 INFO test result: 
+recall@10: 0.0310    recall@20: 0.0443    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 16:58:11 INFO epoch 23 training [time: 0.71s, train loss: 3.9365]
+Tue 21 Apr 2026 16:58:17 INFO epoch 23 evaluating [time: 2.93s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:58:17 INFO valid result: 
+recall@10: 0.0311    recall@20: 0.0440    ndcg@10: 0.0207    ndcg@20: 0.0246    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:17 INFO test result: 
+recall@10: 0.0311    recall@20: 0.0440    ndcg@10: 0.0207    ndcg@20: 0.0246    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:18 INFO epoch 24 training [time: 0.71s, train loss: 3.5509]
+Tue 21 Apr 2026 16:58:24 INFO epoch 24 evaluating [time: 2.98s, valid_score: 0.043800]
+Tue 21 Apr 2026 16:58:24 INFO valid result: 
+recall@10: 0.0311    recall@20: 0.0438    ndcg@10: 0.0208    ndcg@20: 0.0246    precision@10: 0.0040    precision@20: 0.0028    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 16:58:24 INFO test result: 
+recall@10: 0.0311    recall@20: 0.0438    ndcg@10: 0.0208    ndcg@20: 0.0246    precision@10: 0.0040    precision@20: 0.0028    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 16:58:25 INFO epoch 25 training [time: 0.69s, train loss: 3.2221]
+Tue 21 Apr 2026 16:58:31 INFO epoch 25 evaluating [time: 2.99s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:58:31 INFO valid result: 
+recall@10: 0.0309    recall@20: 0.0442    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:58:31 INFO test result: 
+recall@10: 0.0309    recall@20: 0.0442    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 16:58:32 INFO epoch 26 training [time: 0.82s, train loss: 2.9158]
+Tue 21 Apr 2026 16:58:38 INFO epoch 26 evaluating [time: 2.93s, valid_score: 0.044100]
+Tue 21 Apr 2026 16:58:38 INFO valid result: 
+recall@10: 0.0308    recall@20: 0.0441    ndcg@10: 0.0207    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:38 INFO test result: 
+recall@10: 0.0308    recall@20: 0.0441    ndcg@10: 0.0207    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:38 INFO epoch 27 training [time: 0.67s, train loss: 2.6524]
+Tue 21 Apr 2026 16:58:45 INFO epoch 27 evaluating [time: 3.02s, valid_score: 0.044100]
+Tue 21 Apr 2026 16:58:45 INFO valid result: 
+recall@10: 0.0309    recall@20: 0.0441    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:45 INFO test result: 
+recall@10: 0.0309    recall@20: 0.0441    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:58:45 INFO epoch 28 training [time: 0.82s, train loss: 2.4277]
+Tue 21 Apr 2026 16:58:52 INFO epoch 28 evaluating [time: 3.05s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:58:52 INFO valid result: 
+recall@10: 0.0307    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:58:52 INFO test result: 
+recall@10: 0.0307    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:58:52 INFO epoch 29 training [time: 0.66s, train loss: 2.2255]
+Tue 21 Apr 2026 16:58:58 INFO epoch 29 evaluating [time: 2.95s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:58:58 INFO valid result: 
+recall@10: 0.0309    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:58:58 INFO test result: 
+recall@10: 0.0309    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:58:59 INFO epoch 30 training [time: 0.76s, train loss: 2.0442]
+Tue 21 Apr 2026 16:59:05 INFO epoch 30 evaluating [time: 2.93s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:59:05 INFO valid result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0207    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:59:05 INFO test result: 
+recall@10: 0.0307    recall@20: 0.0442    ndcg@10: 0.0207    ndcg@20: 0.0249    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:59:06 INFO epoch 31 training [time: 0.79s, train loss: 1.8789]
+Tue 21 Apr 2026 16:59:12 INFO epoch 31 evaluating [time: 2.94s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:59:12 INFO valid result: 
+recall@10: 0.0303    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:59:12 INFO test result: 
+recall@10: 0.0303    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0130    map@20: 0.0139    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 16:59:13 INFO epoch 32 training [time: 0.77s, train loss: 1.7256]
+Tue 21 Apr 2026 16:59:19 INFO epoch 32 evaluating [time: 2.92s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:59:19 INFO valid result: 
+recall@10: 0.0302    recall@20: 0.0442    ndcg@10: 0.0204    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:59:19 INFO test result: 
+recall@10: 0.0302    recall@20: 0.0442    ndcg@10: 0.0204    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:59:20 INFO epoch 33 training [time: 0.72s, train loss: 1.6132]
+Tue 21 Apr 2026 16:59:26 INFO epoch 33 evaluating [time: 2.98s, valid_score: 0.043800]
+Tue 21 Apr 2026 16:59:26 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0438    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0539    hk@20: 0.0539    
+Tue 21 Apr 2026 16:59:26 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0438    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0539    hk@20: 0.0539    
+Tue 21 Apr 2026 16:59:27 INFO epoch 34 training [time: 0.70s, train loss: 1.4790]
+Tue 21 Apr 2026 16:59:33 INFO epoch 34 evaluating [time: 2.94s, valid_score: 0.044200]
+Tue 21 Apr 2026 16:59:33 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0442    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:59:33 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0442    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0139    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 16:59:33 INFO epoch 35 training [time: 0.76s, train loss: 1.3841]
+Tue 21 Apr 2026 16:59:39 INFO epoch 35 evaluating [time: 2.91s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:59:39 INFO valid result: 
+recall@10: 0.0302    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 16:59:39 INFO test result: 
+recall@10: 0.0302    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 16:59:40 INFO epoch 36 training [time: 0.69s, train loss: 1.2896]
+Tue 21 Apr 2026 16:59:46 INFO epoch 36 evaluating [time: 2.91s, valid_score: 0.044300]
+Tue 21 Apr 2026 16:59:46 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0443    ndcg@10: 0.0204    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0547    hk@20: 0.0547    
+Tue 21 Apr 2026 16:59:46 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0443    ndcg@10: 0.0204    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0547    hk@20: 0.0547    
+Tue 21 Apr 2026 16:59:47 INFO epoch 37 training [time: 0.81s, train loss: 1.2071]
+Tue 21 Apr 2026 16:59:53 INFO epoch 37 evaluating [time: 2.96s, valid_score: 0.044000]
+Tue 21 Apr 2026 16:59:53 INFO valid result: 
+recall@10: 0.0300    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:59:53 INFO test result: 
+recall@10: 0.0300    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 16:59:54 INFO epoch 38 training [time: 0.72s, train loss: 1.1260]
+Tue 21 Apr 2026 17:00:00 INFO epoch 38 evaluating [time: 3.04s, valid_score: 0.044200]
+Tue 21 Apr 2026 17:00:00 INFO valid result: 
+recall@10: 0.0303    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0249    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:00:00 INFO test result: 
+recall@10: 0.0303    recall@20: 0.0442    ndcg@10: 0.0206    ndcg@20: 0.0249    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:00:01 INFO epoch 39 training [time: 0.76s, train loss: 1.0601]
+Tue 21 Apr 2026 17:00:07 INFO epoch 39 evaluating [time: 2.96s, valid_score: 0.044000]
+Tue 21 Apr 2026 17:00:07 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 17:00:07 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0440    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 17:00:08 INFO epoch 40 training [time: 0.72s, train loss: 0.9887]
+Tue 21 Apr 2026 17:00:14 INFO epoch 40 evaluating [time: 2.96s, valid_score: 0.044000]
+Tue 21 Apr 2026 17:00:14 INFO valid result: 
+recall@10: 0.0300    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:00:14 INFO test result: 
+recall@10: 0.0300    recall@20: 0.0440    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:00:14 INFO epoch 41 training [time: 0.68s, train loss: 0.9306]
+Tue 21 Apr 2026 17:00:20 INFO epoch 41 evaluating [time: 3.00s, valid_score: 0.043900]
+Tue 21 Apr 2026 17:00:20 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0439    ndcg@10: 0.0206    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0136    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 17:00:20 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0439    ndcg@10: 0.0206    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0127    map@20: 0.0136    hk@10: 0.0544    hk@20: 0.0544    
+Tue 21 Apr 2026 17:00:21 INFO epoch 42 training [time: 0.75s, train loss: 0.8753]
+Tue 21 Apr 2026 17:00:27 INFO epoch 42 evaluating [time: 2.90s, valid_score: 0.043700]
+Tue 21 Apr 2026 17:00:27 INFO valid result: 
+recall@10: 0.0302    recall@20: 0.0437    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 17:00:27 INFO test result: 
+recall@10: 0.0302    recall@20: 0.0437    ndcg@10: 0.0207    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 17:00:28 INFO epoch 43 training [time: 0.78s, train loss: 0.8140]
+Tue 21 Apr 2026 17:00:34 INFO epoch 43 evaluating [time: 2.94s, valid_score: 0.043900]
+Tue 21 Apr 2026 17:00:34 INFO valid result: 
+recall@10: 0.0302    recall@20: 0.0439    ndcg@10: 0.0207    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 17:00:34 INFO test result: 
+recall@10: 0.0302    recall@20: 0.0439    ndcg@10: 0.0207    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0543    hk@20: 0.0543    
+Tue 21 Apr 2026 17:00:35 INFO epoch 44 training [time: 0.66s, train loss: 0.7854]
+Tue 21 Apr 2026 17:00:41 INFO epoch 44 evaluating [time: 2.93s, valid_score: 0.043500]
+Tue 21 Apr 2026 17:00:41 INFO valid result: 
+recall@10: 0.0302    recall@20: 0.0435    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0539    hk@20: 0.0539    
+Tue 21 Apr 2026 17:00:41 INFO test result: 
+recall@10: 0.0302    recall@20: 0.0435    ndcg@10: 0.0206    ndcg@20: 0.0248    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0129    map@20: 0.0138    hk@10: 0.0539    hk@20: 0.0539    
+Tue 21 Apr 2026 17:00:42 INFO epoch 45 training [time: 0.72s, train loss: 0.7323]
+Tue 21 Apr 2026 17:00:48 INFO epoch 45 evaluating [time: 2.93s, valid_score: 0.043700]
+Tue 21 Apr 2026 17:00:48 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0437    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:00:48 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0437    ndcg@10: 0.0205    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:00:48 INFO epoch 46 training [time: 0.79s, train loss: 0.6992]
+Tue 21 Apr 2026 17:00:54 INFO epoch 46 evaluating [time: 3.01s, valid_score: 0.043700]
+Tue 21 Apr 2026 17:00:54 INFO valid result: 
+recall@10: 0.0299    recall@20: 0.0437    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 17:00:54 INFO test result: 
+recall@10: 0.0299    recall@20: 0.0437    ndcg@10: 0.0206    ndcg@20: 0.0247    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0128    map@20: 0.0138    hk@10: 0.0542    hk@20: 0.0542    
+Tue 21 Apr 2026 17:00:55 INFO epoch 47 training [time: 0.66s, train loss: 0.6588]
+Tue 21 Apr 2026 17:01:01 INFO epoch 47 evaluating [time: 2.90s, valid_score: 0.043900]
+Tue 21 Apr 2026 17:01:01 INFO valid result: 
+recall@10: 0.0304    recall@20: 0.0439    ndcg@10: 0.0205    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0137    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:01:01 INFO test result: 
+recall@10: 0.0304    recall@20: 0.0439    ndcg@10: 0.0205    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0128    map@20: 0.0137    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:01:02 INFO epoch 48 training [time: 0.80s, train loss: 0.6249]
+Tue 21 Apr 2026 17:01:08 INFO epoch 48 evaluating [time: 2.93s, valid_score: 0.043600]
+Tue 21 Apr 2026 17:01:08 INFO valid result: 
+recall@10: 0.0303    recall@20: 0.0436    ndcg@10: 0.0204    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:01:08 INFO test result: 
+recall@10: 0.0303    recall@20: 0.0436    ndcg@10: 0.0204    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:01:09 INFO epoch 49 training [time: 0.70s, train loss: 0.5912]
+Tue 21 Apr 2026 17:01:15 INFO epoch 49 evaluating [time: 2.95s, valid_score: 0.043600]
+Tue 21 Apr 2026 17:01:15 INFO valid result: 
+recall@10: 0.0301    recall@20: 0.0436    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0540    hk@20: 0.0540    
+Tue 21 Apr 2026 17:01:15 INFO test result: 
+recall@10: 0.0301    recall@20: 0.0436    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0028    map@10: 0.0127    map@20: 0.0137    hk@10: 0.0540    hk@20: 0.0540    
+Tue 21 Apr 2026 17:01:16 INFO epoch 50 training [time: 0.67s, train loss: 0.5691]
+Tue 21 Apr 2026 17:01:22 INFO epoch 50 evaluating [time: 2.94s, valid_score: 0.043600]
+Tue 21 Apr 2026 17:01:22 INFO valid result: 
+recall@10: 0.0295    recall@20: 0.0436    ndcg@10: 0.0202    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:01:22 INFO test result: 
+recall@10: 0.0295    recall@20: 0.0436    ndcg@10: 0.0202    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0028    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0541    hk@20: 0.0541    
+Tue 21 Apr 2026 17:01:23 INFO epoch 51 training [time: 0.75s, train loss: 0.5375]
+Tue 21 Apr 2026 17:01:29 INFO epoch 51 evaluating [time: 3.22s, valid_score: 0.044300]
+Tue 21 Apr 2026 17:01:29 INFO valid result: 
+recall@10: 0.0294    recall@20: 0.0443    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0136    hk@10: 0.0549    hk@20: 0.0549    
+Tue 21 Apr 2026 17:01:29 INFO test result: 
+recall@10: 0.0294    recall@20: 0.0443    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0136    hk@10: 0.0549    hk@20: 0.0549    
+Tue 21 Apr 2026 17:01:30 INFO epoch 52 training [time: 0.79s, train loss: 0.5063]
+Tue 21 Apr 2026 17:01:37 INFO epoch 52 evaluating [time: 3.22s, valid_score: 0.044100]
+Tue 21 Apr 2026 17:01:37 INFO valid result: 
+recall@10: 0.0295    recall@20: 0.0441    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:01:37 INFO test result: 
+recall@10: 0.0295    recall@20: 0.0441    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0135    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:01:37 INFO epoch 53 training [time: 0.79s, train loss: 0.4796]
+Tue 21 Apr 2026 17:01:44 INFO epoch 53 evaluating [time: 3.14s, valid_score: 0.044000]
+Tue 21 Apr 2026 17:01:44 INFO valid result: 
+recall@10: 0.0295    recall@20: 0.0440    ndcg@10: 0.0201    ndcg@20: 0.0246    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0136    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:01:44 INFO test result: 
+recall@10: 0.0295    recall@20: 0.0440    ndcg@10: 0.0201    ndcg@20: 0.0246    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0125    map@20: 0.0136    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:01:45 INFO epoch 54 training [time: 0.73s, train loss: 0.4506]
+Tue 21 Apr 2026 17:01:51 INFO epoch 54 evaluating [time: 3.18s, valid_score: 0.044100]
+Tue 21 Apr 2026 17:01:51 INFO valid result: 
+recall@10: 0.0295    recall@20: 0.0441    ndcg@10: 0.0202    ndcg@20: 0.0247    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:01:51 INFO test result: 
+recall@10: 0.0295    recall@20: 0.0441    ndcg@10: 0.0202    ndcg@20: 0.0247    precision@10: 0.0038    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0546    hk@20: 0.0546    
+Tue 21 Apr 2026 17:01:52 INFO epoch 55 training [time: 0.75s, train loss: 0.4440]
+Tue 21 Apr 2026 17:01:59 INFO epoch 55 evaluating [time: 3.24s, valid_score: 0.044200]
+Tue 21 Apr 2026 17:01:59 INFO valid result: 
+recall@10: 0.0297    recall@20: 0.0442    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 17:01:59 INFO test result: 
+recall@10: 0.0297    recall@20: 0.0442    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0548    hk@20: 0.0548    
+Tue 21 Apr 2026 17:02:00 INFO epoch 56 training [time: 0.78s, train loss: 0.4215]
+Tue 21 Apr 2026 17:02:07 INFO epoch 56 evaluating [time: 3.38s, valid_score: 0.044400]
+Tue 21 Apr 2026 17:02:07 INFO valid result: 
+recall@10: 0.0297    recall@20: 0.0444    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0137    hk@10: 0.0551    hk@20: 0.0551    
+Tue 21 Apr 2026 17:02:07 INFO test result: 
+recall@10: 0.0297    recall@20: 0.0444    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0137    hk@10: 0.0551    hk@20: 0.0551    
+Tue 21 Apr 2026 17:02:08 INFO epoch 57 training [time: 0.88s, train loss: 0.3970]
+Tue 21 Apr 2026 17:02:14 INFO epoch 57 evaluating [time: 3.28s, valid_score: 0.044300]
+Tue 21 Apr 2026 17:02:14 INFO valid result: 
+recall@10: 0.0299    recall@20: 0.0443    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 17:02:14 INFO test result: 
+recall@10: 0.0299    recall@20: 0.0443    ndcg@10: 0.0202    ndcg@20: 0.0246    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 17:02:15 INFO epoch 58 training [time: 0.78s, train loss: 0.3855]
+Tue 21 Apr 2026 17:02:22 INFO epoch 58 evaluating [time: 3.29s, valid_score: 0.044200]
+Tue 21 Apr 2026 17:02:22 INFO valid result: 
+recall@10: 0.0297    recall@20: 0.0442    ndcg@10: 0.0201    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0549    hk@20: 0.0549    
+Tue 21 Apr 2026 17:02:22 INFO test result: 
+recall@10: 0.0297    recall@20: 0.0442    ndcg@10: 0.0201    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0549    hk@20: 0.0549    
+Tue 21 Apr 2026 17:02:23 INFO epoch 59 training [time: 0.90s, train loss: 0.3664]
+Tue 21 Apr 2026 17:02:29 INFO epoch 59 evaluating [time: 3.27s, valid_score: 0.044000]
+Tue 21 Apr 2026 17:02:29 INFO valid result: 
+recall@10: 0.0297    recall@20: 0.0440    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:02:29 INFO test result: 
+recall@10: 0.0297    recall@20: 0.0440    ndcg@10: 0.0200    ndcg@20: 0.0245    precision@10: 0.0039    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0545    hk@20: 0.0545    
+Tue 21 Apr 2026 17:02:29 INFO +++++Finished training, best eval result in epoch 18
+Tue 21 Apr 2026 17:02:29 INFO best valid result: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 17:02:29 INFO test result: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 17:02:29 INFO ████Current BEST████:
+Parameters: ['seed']=(999,),
+Valid: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    ,
+Test: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+
+
+
+Tue 21 Apr 2026 17:02:29 INFO 
+============All Over=====================
+Tue 21 Apr 2026 17:02:29 INFO Parameters: ['seed']=(999,),
+ best valid: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    ,
+ best test: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+Tue 21 Apr 2026 17:02:29 INFO 
+
+█████████████ BEST ████████████████
+Tue 21 Apr 2026 17:02:29 INFO 	Parameters: ['seed']=(999,),
+Valid: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    ,
+Test: recall@10: 0.0306    recall@20: 0.0444    ndcg@10: 0.0203    ndcg@20: 0.0245    precision@10: 0.0040    precision@20: 0.0029    map@10: 0.0126    map@20: 0.0136    hk@10: 0.0550    hk@20: 0.0550    
+
+
